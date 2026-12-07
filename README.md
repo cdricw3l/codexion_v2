@@ -5,9 +5,6 @@
 
 ## 📖 Description
 
-
-
-
 ## ⚙️ Instructions
 
 ### Compilation
