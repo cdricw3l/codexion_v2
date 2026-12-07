@@ -25,18 +25,44 @@ static void	action(t_coder *coder, int action)
 		usleep(coder->params[time_to_refactor] * 1000);
 }
 
+static void	locker_dongles(t_coder *coder, int mode)
+{
+	if (mode == LOCK)
+	{
+		if ((int)coder->coder_id == coder->params[number_of_coders] - 1)
+		{
+			pthread_mutex_lock(coder->dongle_left->dongle);
+			pthread_mutex_lock(coder->dongle_right->dongle);
+		}
+		else
+		{
+			pthread_mutex_lock(coder->dongle_right->dongle);
+			pthread_mutex_lock(coder->dongle_left->dongle);
+		}
+		return ;
+	}
+	if ((int)coder->coder_id == coder->params[number_of_coders] - 1)
+	{
+		pthread_mutex_unlock(coder->dongle_left->dongle);
+		pthread_mutex_unlock(coder->dongle_right->dongle);
+	}
+	else
+	{
+		pthread_mutex_unlock(coder->dongle_right->dongle);
+		pthread_mutex_unlock(coder->dongle_left->dongle);
+	}
+}
+
 static void	coder_action(t_coder *coder)
 {
 	int64_t	now;
 
 	if (coder->dongle_left == coder->dongle_right)
 		return ;
-	pthread_mutex_lock(coder->dongle_right->dongle);
-	pthread_mutex_lock(coder->dongle_left->dongle);
+	locker_dongles(coder, LOCK);
 	display_action(coder, COMPILE);
 	action(coder, COMPILE);
-	pthread_mutex_unlock(coder->dongle_right->dongle);
-	pthread_mutex_unlock(coder->dongle_left->dongle);
+	locker_dongles(coder, UNLOCK);
 	now = get_now();
 	set_dongle_state(coder->dongle_right, false, now);
 	set_dongle_state(coder->dongle_left, false, now);
@@ -61,7 +87,7 @@ void	*coder_routine(void *data)
 
 	coder = (t_coder *)data;
 	standby(coder);
-	while (1)
+	while (get_sim_state(coder->sim_state, coder->state_mu))
 	{
 		if (!request_push(coder))
 			return (NULL);

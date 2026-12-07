@@ -18,7 +18,7 @@ void	*dead_announcement(t_monitoring *monitor, int64_t now,
 	if (last_compil > -1)
 	{
 		pthread_mutex_lock(monitor->display_mu);
-		printf("%lld %zu burned out\n",
+		printf("%ld %zu burned out\n",
 			(now - *(monitor->coders[i].simulation_start))
 			/ 1000000, monitor->coders[i].coder_id + 1);
 		pthread_mutex_unlock(monitor->display_mu);

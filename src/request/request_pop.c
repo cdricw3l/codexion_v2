@@ -16,7 +16,7 @@ t_request	*request_pop(t_request_queue *queue)
 {
 	t_request	*request;
 
-	if (!queue || !queue->queue || queue->queue_size == 0)
+	if (!queue || !queue->queue || request_get_queue_size(queue) == 0)
 		return (NULL);
 	pthread_mutex_lock(&queue->queue_mutex);
 	request = *queue->queue;

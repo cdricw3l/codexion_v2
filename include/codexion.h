@@ -36,6 +36,9 @@
 # define SCHEDULER_THREAD 0
 # define MONITOR_THREAD 1
 # define CODERS_THREAD_START 2
+# define LOCK 0
+#define UNLOCK 1
+
 
 enum e_action
 {

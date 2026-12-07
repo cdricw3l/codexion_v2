@@ -14,8 +14,7 @@
 
 static void	*clean_request_queue(t_scheduler *scheduler)
 {
-	size_t		i;
-	size_t		j;
+	int			i;
 	t_request	*r;
 	t_heap_node	*h;
 
@@ -23,8 +22,7 @@ static void	*clean_request_queue(t_scheduler *scheduler)
 	i = 0;
 	while ((int)i < scheduler->params[number_of_coders])
 	{
-		j = 0;
-		while (j < scheduler->heaps[i]->heap_size)
+		while (scheduler->heaps[i]->heap_size)
 		{
 			h = heap_pop(scheduler->heaps[i], fifo);
 			r = (t_request *)h->content;
@@ -33,9 +31,9 @@ static void	*clean_request_queue(t_scheduler *scheduler)
 			pthread_cond_signal(r->can_compile_cond);
 			pthread_mutex_unlock(r->can_compile_mu);
 			free(r);
-			j++;
 			free(h);
 		}
+		assert(scheduler->heaps[i]->heap_size == 0);
 		i++;
 	}
 	return (NULL);

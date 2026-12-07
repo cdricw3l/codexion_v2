@@ -42,20 +42,20 @@ void	display_action(t_coder *coder, int action)
 	pthread_mutex_lock(coder->display_mu);
 	if (action == COMPILE)
 	{
-		printf("%lld %zu has taken dongle\n", time, coder->coder_id + 1);
-		printf("%lld %zu has taken dongle\n", time, coder->coder_id + 1);
-		printf("%lld %zu is compiling\n", time, coder->coder_id + 1);
+		printf("%ld %zu has taken dongle\n", time, coder->coder_id + 1);
+		printf("%ld %zu has taken dongle\n", time, coder->coder_id + 1);
+		printf("%ld %zu is compiling\n", time, coder->coder_id + 1);
 	}
 	if (action == DEBUG)
-		printf("%lld %zu is debugging\n", time, coder->coder_id + 1);
+		printf("%ld %zu is debugging\n", time, coder->coder_id + 1);
 	if (action == REFACTO)
-		printf("%lld %zu is refactoring\n", time, coder->coder_id + 1);
+		printf("%ld %zu is refactoring\n", time, coder->coder_id + 1);
 	pthread_mutex_unlock(coder->display_mu);
 }
 
 void	display_timestamp(pthread_mutex_t *mu_display, int64_t *start)
 {
 	pthread_mutex_lock(mu_display);
-	printf("Timestamp -> %lld\n", (get_now() - *start) / 1000000);
+	printf("Timestamp -> %ld\n", (get_now() - *start) / 1000000);
 	pthread_mutex_unlock(mu_display);
 }

@@ -17,7 +17,7 @@ void	request_clear_queue(t_request_queue *queue)
 	t_request	*root;
 	t_request	*tmp;
 
-	if (!queue || !queue->queue || queue->queue_size == 0)
+	if (!queue || !queue->queue || !request_get_queue_size(queue))
 		return ;
 	root = *queue->queue;
 	while (root)
