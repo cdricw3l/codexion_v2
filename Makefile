@@ -1,18 +1,6 @@
 NAME=codexion
 CC=cc
-#CFLAGS= -g3 -O0 -pthread
 CFLAGS=-Wall -Werror -Wextra -pthread
-
-SRC=src
-DISPLAY=display
-ERRORS=errors
-PARSING=parsing
-UTILS=utils
-INIT=init
-HEAP=heap
-REQUEST=request
-TIME=time
-UTILS=utils
 
 SRCS=	src/codexion.c \
 		src/parsing/parsing.c \
@@ -56,11 +44,7 @@ SRCS=	src/codexion.c \
 OBJECT_SRCS= $(SRCS:.c=.o)
 MEMORY_CHECK ?=0
 MEMORY_LOG= memory_valgind_report.log
-
-#### TEST VARIABLE ###
-TEST_FOLDER= test
-TYPE ?= unit
-######################
+ARG=3 640 200 100 100 10 10 edf
 
 %.o:%.c 
 	$(CC) -c $(CFLAGS)  $< -o $@
@@ -68,16 +52,15 @@ TYPE ?= unit
 $(NAME): $(OBJECT_SRCS)
 	$(CC) $(CFLAGS) $(OBJECT_SRCS) -o $(NAME)
 
-ARG=3 1250 200 100 100 10 10 fifo
 
 ifeq ($(shell uname),Darwin)
 	MEMORY_CHECK_ARG= leaks -atExit --
 else
-	ifeq ($(MEMORY_CHECK),1)
-		MEMORY_CHECK_ARG= valgrind  --leak-check=full --track-origins=yes --show-leak-kinds=all --log-file=$(MEMORY_LOG)
-	else ifeq ($(MEMORY_CHECK),2)
-		MEMORY_CHECK_ARG= valgrind  --tool=helgrind --log-file=$(MEMORY_LOG)
-	endif
+ifeq ($(MEMORY_CHECK),1)
+	MEMORY_CHECK_ARG= valgrind  --leak-check=full --track-origins=yes --show-leak-kinds=all --log-file=$(MEMORY_LOG)
+else ifeq ($(MEMORY_CHECK),2)
+	MEMORY_CHECK_ARG= valgrind  --tool=helgrind --log-file=$(MEMORY_LOG)
+endif
 endif
 
 run: $(NAME)
@@ -88,17 +71,11 @@ else
 endif
 
 clean:
-	make -C $(TEST_FOLDER) clean
 	rm -f $(OBJECT_SRCS) $(MEMORY_LOG)
 
 fclean: clean
-	make -C $(TEST_FOLDER) fclean
 	rm -f $(NAME)
 
 re: fclean $(NAME)
 
-test:
-	make -C $(TEST_FOLDER) TYPE=$(TYPE) MEMORY_CHECK=$(MEMORY_CHECK) test
-
-
-.PHONY: clean fclean test re
+.PHONY: clean fclean re

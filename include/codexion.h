@@ -101,7 +101,6 @@ void			request_clear_queue(t_request_queue *queue);
 size_t			request_get_queue_size(t_request_queue *queue);
 void			request_display_queue(t_request_queue *queue);
 void			request_display_node(t_request *request);
-void			destroy_request(t_request *request);
 
 /****************************************** TIME MODULE */
 

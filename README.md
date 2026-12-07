@@ -10,20 +10,6 @@
 ### Compilation
 
 
-### Test
-
-Running  test with default param (unit test + memory check = off):
-
-```bash
-make test
-```
-
-Running test unit + memory check:
-
-```bash
-make test TYPE=unit MEMORY_CHECK=1
-```
-
 ### Usage
 
 ### Cleaning
