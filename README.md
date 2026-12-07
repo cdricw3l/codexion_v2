@@ -80,7 +80,8 @@ https://www.geeksforgeeks.org/c/multithreading-in-c
 ### 🤖 AI Usage
 
 L'intelligence artificielle a été utilisée comme partenaire de réflexion.
-Mon approche a été de concevoir et d'expérimenter mes propres solutions, puis de confronter mes raisonnements à une analyse critique. L'IA a servi à questionner mes choix, identifier des risques et approfondir ma compréhension.
+Mon approche a été de concevoir et d'expérimenter mes propres solutions, puis de confronter mes raisonnements à une analyse critique. L'IA a servi à questionner mes choix, identifier des risques et approfondir ma compréhension. \
+L’IA m’a également aidé à générer des cas de test variés afin de vérifier le bon fonctionnement du programme, d’explorer les cas limites et de détecter d’éventuels problèmes de concurrence.
 
 ## Blocking cases handled
 
